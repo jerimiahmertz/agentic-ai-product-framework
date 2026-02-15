@@ -1,0 +1,12 @@
+.DS_Store
+*.swp
+*.swo
+*~
+node_modules/
+.env
+docs/discovery/
+docs/scoring/
+docs/architecture/
+docs/eval/
+docs/deployment/
+docs/operations/
