@@ -47,13 +47,15 @@ For each candidate from the Discovery Agent's opportunity list, score:
 
 ### Step 2: Business Opportunity Score (5 dimensions, 1-5 each, max 25)
 
-| Dimension | Scoring Criteria | Evidence Source |
-|-----------|-----------------|-----------------|
-| **Business Impact** | Revenue, cost savings, differentiation | Value Lens responses + pain point costs |
-| **Feasibility** | Data readiness, API maturity, team capability | Data Asset Catalog + systems audit |
-| **Risk Tolerance** | Failure severity, reversibility, compliance | Trust Lens responses |
-| **User Readiness** | Pain level, trust in AI, change burden | Pain Lens + Trust Lens responses |
-| **Strategic Alignment** | Platform strategy, data flywheel, vision fit | Value Lens responses |
+| Dimension | 1 (Weak) | 3 (Moderate) | 5 (Strong) | Evidence Source |
+|-----------|----------|--------------|------------|-----------------|
+| **Business Impact** | Marginal savings, no revenue angle | Meaningful cost savings OR modest revenue potential | Large quantified savings AND revenue/differentiation upside | Value Lens responses + pain point costs |
+| **Feasibility** | Data locked in manual systems, no APIs, no history | Partial API coverage; data cleanup or pipeline work needed | Systems API-accessible with clean, sufficient historical data | Data Asset Catalog + systems audit |
+| **Risk Tolerance** | Mistakes irreversible, high-severity, or regulated | Mistakes recoverable with effort; moderate consequence | Mistakes low-severity and easily reversible | Trust Lens responses |
+| **User Readiness** | Users skeptical or hostile; pain is mild | Open to automation with reservations; change burden manageable | Pain is acute; users actively asking for automation | Pain Lens + Trust Lens responses |
+| **Strategic Alignment** | Tangential to stated strategy | Supports the strategy | Directly advances stated direction with compounding data advantage | Value Lens responses |
+
+> **Direction note:** All five dimensions score higher-is-better-for-building. In particular, **Risk Tolerance** measures the environment's tolerance for automation error — 5 means mistakes are safe (low-severity, reversible), 1 means they are not.
 
 ### Step 3: Combined Scoring and Ranking
 
@@ -65,6 +67,8 @@ Total Score = Suitability + Opportunity (max 45)
 | 28-35 | **Build next** — Strong candidate, queue after top priority |
 | 20-27 | **Investigate** — May need copilot approach first, or prerequisites need resolution |
 | <20 | **Don't build** — Simpler automation or not enough value |
+
+> **Tier bands are defaults, not verdicts.** Portfolio-level judgment — dependencies on other agents, shared infrastructure maturity, sequencing risk — may move a candidate one tier from its score band. When it does, the deviation must be documented in the portfolio recommendation with explicit rationale.
 
 ### Step 4: Portfolio Recommendation
 

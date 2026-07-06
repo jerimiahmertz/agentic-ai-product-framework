@@ -78,6 +78,24 @@
 
 ---
 
+### Security & Isolation
+
+**Untrusted input channels (prompt-injection surfaces):**
+
+| Channel | Source | Reaches Which Tools? | Mitigation |
+|---------|--------|----------------------|------------|
+| [channel] | [end user / external content / third party] | [tools] | [sanitization / confirmation / allowlist / human approval] |
+
+**Privilege boundaries:**
+- Least-privilege tool set: [which write scopes were removed or gated, and why]
+- Irreversible actions gated by: [confirmation / human approval / allowlist]
+
+**Tenant isolation:** [How enforced below the prompt layer — tool-layer scoping, data-layer partitioning]
+**Secrets handling:** [How credentials stay out of model context]
+**Security audit log:** [What is logged, who reviews, on what cadence]
+
+---
+
 ### Integration Map
 
 | System | Direction | Auth Method | Failure Behavior | Latency SLA |

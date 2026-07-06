@@ -2,7 +2,9 @@
 
 > Full application of the Agentic AI Product Lifecycle Framework to ButterflyMX — a property access and building operations platform installed in 20,000+ multifamily, commercial, and student-housing properties worldwide.
 
-This case study demonstrates the complete agent pipeline: `/discover` → `/score` → `/architect` → `/eval` → `/deploy` → `/monitor` applied to a real product ecosystem.
+> **Illustrative exercise — not company data.** ButterflyMX is a real company, but this case study is an independent framework demonstration built from public information only. The author has no affiliation with ButterflyMX. All figures — volumes, costs, scores, thresholds, and timelines — are illustrative estimates produced by the framework's discovery process, not measurements from the company. Timeline quarters are relative to a hypothetical program start.
+
+This case study demonstrates the complete agent pipeline: `/discover` → `/score` → `/architect` → `/eval` → `/deploy` → `/monitor` applied to a realistic product ecosystem.
 
 ---
 
@@ -107,21 +109,23 @@ ButterflyMX builds smartphone-based building access systems. Their platform elim
 | Access Anomaly Agent | 4 | 4 | 3 | 4 | **15** | 5 | 4 | 4 | 4 | 4 | **21** | **36** | Build Now |
 | Self-Guided Tour Orchestrator | 5 | 4 | 5 | 4 | **18** | 4 | 3 | 3 | 3 | 5 | **18** | **36** | Build Next |
 | Predictive Maintenance Agent | 3 | 3 | 3 | 3 | **12** | 4 | 4 | 4 | 5 | 4 | **21** | **33** | Build Next |
-| Property Ops Copilot | 3 | 3 | 4 | 3 | **13** | 3 | 4 | 5 | 4 | 3 | **19** | **32** | Investigate |
+| Property Ops Copilot | 3 | 3 | 4 | 3 | **13** | 3 | 4 | 5 | 4 | 3 | **19** | **32** | Investigate* |
+
+*\*Two tier assignments deviate from their score bands, per the framework's tier-deviation rule: the Tour Orchestrator (36) is held at Build Next because it depends on multi-agent coordination that the Visitor Agent must prove first, and the Property Ops Copilot (32) is held at Investigate because a horizontal copilot has weak standalone value until the vertical agents generate the data it would draw on. Rationale below.*
 
 ### Portfolio Recommendation
 
-**Recommended Sequencing:**
+**Recommended Sequencing** (quarters relative to program start):
 
-**Q1 2026: Intelligent Visitor Agent** — Highest combined score (38). Proves core access automation capability. Generates training data for Anomaly Agent. Demonstrates platform value to property managers.
+**Quarter 1: Intelligent Visitor Agent** — Highest combined score (38). Proves core access automation capability. Generates training data for Anomaly Agent. Demonstrates platform value to property managers.
 
-**Q2 2026: Access Anomaly Agent** — Builds on Visitor Agent infrastructure and data. Single-agent topology is simpler. High strategic value (security differentiation). Anomaly detection models improve as Visitor Agent generates labeled access data.
+**Quarter 2: Access Anomaly Agent** — Builds on Visitor Agent infrastructure and data. Single-agent topology is simpler. High strategic value (security differentiation). Anomaly detection models improve as Visitor Agent generates labeled access data.
 
-**Q3 2026: Self-Guided Tour Orchestrator** — Highest suitability score (18) but requires multi-agent coordination. Defer until Visitor Agent proves underlying access automation. Revenue-generating (leasing velocity).
+**Quarter 3: Self-Guided Tour Orchestrator** — Highest suitability score (18) but requires multi-agent coordination. Defer until Visitor Agent proves underlying access automation. Revenue-generating (leasing velocity).
 
-**Q4 2026+: Predictive Maintenance Agent** — Lower suitability but strong opportunity. Requires IoT data pipeline maturity. Standalone value proposition (cost savings).
+**Quarter 4+: Predictive Maintenance Agent** — Lower suitability but strong opportunity. Requires IoT data pipeline maturity. Standalone value proposition (cost savings).
 
-**2027: Property Ops Copilot** — Horizontal platform play. Build last after vertical agents prove value and generate data.
+**Year 2: Property Ops Copilot** — Horizontal platform play. Build last after vertical agents prove value and generate data.
 
 **Dependencies:**
 - Anomaly Agent depends on Visitor Agent access event data

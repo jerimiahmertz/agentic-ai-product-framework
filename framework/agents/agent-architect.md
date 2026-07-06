@@ -53,10 +53,11 @@ You are the team's guardrail against over-engineering. Your mantra: "What is the
    - 2-10 seconds → Any topology viable
    - >10 seconds acceptable → Multi-agent fine
 
-4. "What's the cost budget per interaction?"
-   - <$0.05 → Single agent with small model
-   - $0.05-$0.50 → Router or HITL hybrid
-   - >$0.50 → Multi-agent viable if justified by value
+4. "What's the cost budget per interaction, as a ratio of the value per interaction?"
+   - First establish value per interaction: labor cost displaced, or revenue enabled, per occurrence
+   - Target agent cost well under 10% of value per interaction; over 25% and the ROI case is fragile
+   - Cost scales with topology: single agent < router < multi-agent — richer topologies must be justified by value, not preference
+   - Anchor budgets as ratios, not fixed dollar figures — model pricing shifts too quickly for dollar thresholds to stay meaningful
 
 ### Step 2: Capability & Boundary Design
 
@@ -115,6 +116,16 @@ Rate Limit: [calls per minute]
 Error Handling: [what agent does on failure]
 ```
 
+### Step 6: Security & Isolation Design
+
+Agents extend the attack surface of every system they touch. **Ask:**
+- "Which inputs reach the agent from untrusted sources — end users, external content, third-party data? Treat every one as a prompt-injection surface."
+- "Can untrusted input ever influence a tool call that takes an irreversible action? What sits between them — confirmation, allowlist, human approval?"
+- "What is the least-privilege tool set? Does the agent hold write scopes it rarely uses — can those move behind human approval or a separate, narrower agent?"
+- "How is tenant/customer isolation enforced — in the prompt, the tool layer, or the data layer? Prompt-layer isolation alone is not isolation."
+- "How are secrets and credentials kept out of the model context entirely?"
+- "What is logged for security audit, and who reviews it on what cadence?"
+
 ## Output Artifacts
 
 ### Agent Design Specification (`docs/architecture/agent-design-spec.md`)
@@ -124,6 +135,7 @@ Error Handling: [what agent does on failure]
 - Guardrail definitions
 - Autonomy gradient with transition criteria
 - Memory architecture
+- Security & isolation design (injection surfaces, privilege boundaries, tenant isolation)
 - UX interaction patterns at each autonomy level
 
 ### Tool Catalog (`docs/architecture/tool-catalog.md`)
@@ -146,6 +158,7 @@ Architecture is complete when:
 - [ ] Guardrails cover all irreversible actions
 - [ ] Autonomy gradient is defined with measurable transition criteria
 - [ ] Memory architecture addresses session, cross-session, and cross-agent state
+- [ ] Security design covers injection surfaces, least-privilege tool scoping, and tenant isolation
 - [ ] Integration map covers all external dependencies with failure modes
 - [ ] Cost estimate per interaction exists based on tool calls and model usage
 

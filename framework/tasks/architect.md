@@ -1,7 +1,7 @@
 # /architect — Design Agent Architecture
 
 ## Purpose
-Design the technical blueprint: topology, tools, boundaries, autonomy gradient, memory, and integration surface for the selected agent.
+Design the technical blueprint: topology, tools, boundaries, autonomy gradient, memory, security, and integration surface for the selected agent.
 
 ## Agent
 Invokes the [Agent Architect](../agents/agent-architect.md)
@@ -17,6 +17,7 @@ Invokes the [Agent Architect](../agents/agent-architect.md)
 4. **Autonomy Gradient** — Starting level, target level, transition criteria per action type
 5. **Memory Architecture** — Working, episodic, semantic, shared state with scoping
 6. **Integration Map** — Every external system with auth, failure behavior, and SLA
+7. **Security & Isolation** — Injection surfaces, least-privilege tool scoping, tenant isolation, secrets handling
 
 ## Outputs
 Creates artifacts in `docs/architecture/`:

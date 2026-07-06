@@ -28,10 +28,12 @@
 |-----------|:-----------:|----------|
 | Business Impact | _ | [Revenue, cost savings, or differentiation value] |
 | Feasibility | _ | [Data readiness, API maturity, team capability] |
-| Risk Tolerance | _ | [Failure severity, reversibility, compliance] |
+| Risk Tolerance | _ | [Failure severity, reversibility, compliance — 5 = mistakes are safe, 1 = mistakes are not] |
 | User Readiness | _ | [Pain level, trust, change management burden] |
 | Strategic Alignment | _ | [Platform strategy, data flywheel, competitive] |
 | **Opportunity Total** | **_/25** | |
+
+*Scale anchors (1/3/5) for each dimension are defined in the [Suitability Analyst methodology](../framework/agents/suitability-analyst.md). All dimensions score higher-is-better-for-building.*
 
 ### Combined Score
 
@@ -42,6 +44,8 @@
 | **Total** | **_/45** |
 
 **Tier:** [ ] Build Now (36-45) / [ ] Build Next (28-35) / [ ] Investigate (20-27) / [ ] Don't Build (<20)
+
+**Tier deviation:** [If the assigned tier differs from the score band — e.g., deferred for a dependency — state the portfolio rationale here. Otherwise "None."]
 
 ### Preliminary Architecture Signal
 

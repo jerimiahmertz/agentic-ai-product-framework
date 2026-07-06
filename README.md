@@ -1,6 +1,6 @@
 # Agentic AI Product Lifecycle Framework
 
-**A BMAD-powered methodology for product leaders building autonomous AI systems — from discovery through production, driven by specialized agents.**
+**An agent-driven methodology for product leaders building autonomous AI systems — from discovery through production.**
 
 ---
 
@@ -10,7 +10,7 @@ This framework helps product teams answer the hardest question in enterprise AI:
 
 It combines a structured six-phase lifecycle with a **multi-agent orchestration system** — specialized AI agents that guide you through each phase, ask the right questions, and produce the artifacts you need. Instead of reading documentation and filling in templates manually, you invoke agents that run structured discovery sessions, score opportunities, design architectures, and plan deployments.
 
-This follows the [BMAD methodology](https://github.com/bmad-method) (Breakthrough Method of Agile AI-Driven Development), where each phase is owned by a specialist agent with deep domain expertise.
+Each phase is owned by a specialist agent with deep domain expertise. The agent-persona structure takes inspiration from [BMAD-METHOD](https://github.com/bmadcode/BMAD-METHOD); the lifecycle, scoring model, and phase content are original to this framework.
 
 ## Who This Is For
 
@@ -25,12 +25,12 @@ Six specialist agents collaborate to move you from "we should do something with 
 
 | Agent | Role | Invoked Via | Primary Output |
 |-------|------|------------|----------------|
-| [Discovery Agent](.bmad/agents/discovery-agent.md) | Structured inquiry to map workflows, pain points, and data assets | `/discover` | Workflow Inventory, Pain Point Map, Data Asset Catalog |
-| [Suitability Analyst](.bmad/agents/suitability-analyst.md) | Scores candidate problems against agent-fit and business value criteria | `/score` | Opportunity Scorecard with ranked candidates |
-| [Agent Architect](.bmad/agents/agent-architect.md) | Designs agent topology, boundaries, autonomy gradient, and memory | `/architect` | Agent Design Specification |
-| [Eval Designer](.bmad/agents/eval-designer.md) | Creates the four-layer evaluation framework that IS the product spec | `/eval` | Evaluation Suite with golden datasets |
-| [Deployment Strategist](.bmad/agents/deployment-strategist.md) | Plans phased rollout, escalation paths, and go-to-market | `/deploy` | Rollout Plan with success gates |
-| [Operations Analyst](.bmad/agents/operations-analyst.md) | Defines monitoring, metrics, and continuous optimization cadence | `/monitor` | Monitoring Dashboard Spec and Review Cadence |
+| [Discovery Agent](framework/agents/discovery-agent.md) | Structured inquiry to map workflows, pain points, and data assets | `/discover` | Workflow Inventory, Pain Point Map, Data Asset Catalog |
+| [Suitability Analyst](framework/agents/suitability-analyst.md) | Scores candidate problems against agent-fit and business value criteria | `/score` | Opportunity Scorecard with ranked candidates |
+| [Agent Architect](framework/agents/agent-architect.md) | Designs agent topology, boundaries, autonomy gradient, and memory | `/architect` | Agent Design Specification |
+| [Eval Designer](framework/agents/eval-designer.md) | Creates the four-layer evaluation framework that IS the product spec | `/eval` | Evaluation Suite with golden datasets |
+| [Deployment Strategist](framework/agents/deployment-strategist.md) | Plans phased rollout, escalation paths, and go-to-market | `/deploy` | Rollout Plan with success gates |
+| [Operations Analyst](framework/agents/operations-analyst.md) | Defines monitoring, metrics, and continuous optimization cadence | `/monitor` | Monitoring Dashboard Spec and Review Cadence |
 
 ### Orchestration Flow
 
@@ -67,7 +67,7 @@ The framework's most distinctive feature is its **question-driven discovery proc
 | **Trust Lens** | "What happens when this goes wrong? Who bears the consequence?" | Risk tolerance, failure severity, regulatory exposure, user readiness |
 | **Value Lens** | "If this were automated perfectly, what would change for the business?" | Revenue impact, cost savings, competitive differentiation, strategic alignment |
 
-The Discovery Agent cycles through these lenses for each candidate workflow, producing a structured inventory that the Suitability Analyst can score. See [Discovery Questions](.bmad/tasks/discover.md) for the full question tree.
+The Discovery Agent cycles through these lenses for each candidate workflow, producing a structured inventory that the Suitability Analyst can score. See [Discovery Questions](framework/tasks/discover.md) for the full question tree.
 
 ## The Six Phases
 
@@ -107,16 +107,18 @@ In agentic AI, **the evaluation suite IS the specification**. The Eval Designer 
 
 ## Quick Start
 
-### Option 1: Run with Claude Code / AI IDE
+### Option 1: Run with Claude Code
 ```bash
-git clone https://github.com/jerimiah/agentic-ai-product-framework.git
+git clone https://github.com/jerimiahmertz/agentic-ai-product-framework.git
 cd agentic-ai-product-framework
-# Open in your AI IDE (Claude Code, Cursor, Windsurf)
+claude
 # Type: /discover
 ```
 
+The six phase commands (`/discover` through `/monitor`) are wired up as Claude Code slash commands in `.claude/commands/`. Each command loads the corresponding agent persona and task workflow, runs the structured interview conversationally, and writes its artifacts to `docs/`. Other AI IDEs (Cursor, Windsurf) can use the framework by pointing the assistant at the persona and task files in `framework/`.
+
 ### Option 2: Manual Framework Application
-1. Start with [Discovery Questions](.bmad/tasks/discover.md) — interview stakeholders using the five lenses
+1. Start with [Discovery Questions](framework/tasks/discover.md) — interview stakeholders using the five lenses
 2. Score opportunities using the [Opportunity Scorecard](templates/opportunity-scorecard.md)
 3. Design agents using the [Agent Design Spec](templates/agent-design-spec.md)
 4. Build evals using the [Evaluation Suite Template](templates/evaluation-suite-template.md)
@@ -133,7 +135,9 @@ cd agentic-ai-product-framework
 
 ```
 agentic-ai-product-framework/
-├── .bmad/
+├── .claude/
+│   └── commands/                  # Claude Code slash commands (/discover ... /monitor)
+├── framework/
 │   ├── agents/                    # Agent personas with system prompts
 │   │   ├── discovery-agent.md
 │   │   ├── suitability-analyst.md
@@ -141,7 +145,7 @@ agentic-ai-product-framework/
 │   │   ├── eval-designer.md
 │   │   ├── deployment-strategist.md
 │   │   └── operations-analyst.md
-│   ├── tasks/                     # Structured workflows (slash commands)
+│   ├── tasks/                     # Structured phase workflows
 │   │   ├── discover.md
 │   │   ├── score.md
 │   │   ├── architect.md
@@ -154,9 +158,10 @@ agentic-ai-product-framework/
 │       ├── architecture-complete.md
 │       ├── eval-complete.md
 │       └── deployment-complete.md
-├── docs/                          # Phase reference documentation
+├── docs/                          # Phase reference documentation + generated artifacts
 ├── templates/                     # Output templates for each phase
 ├── examples/                      # Applied case studies
+├── CHANGELOG.md
 ├── LICENSE
 └── CONTRIBUTING.md
 ```
@@ -175,4 +180,4 @@ agentic-ai-product-framework/
 
 ---
 
-*Built by [Jerimiah Willhite](https://github.com/jerimiah) — Product leader building at the intersection of AI/ML systems and business strategy. Framework follows the [BMAD methodology](https://github.com/bmad-method).*
+*Built by [Jerimiah Mertz](https://github.com/jerimiahmertz) — product leader working at the intersection of AI systems and business strategy. For complementary engineering-side guidance, see Anthropic's [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents).*
